@@ -2,13 +2,9 @@ set -x
 export DEBUG_MODE="true" # Enable Debug if you want to see the rollout of model during RL
 export LOG_PATH="./src/r1-v/debuglog/debug_log_GRPO.txt"
 
-# For resume training:  --resume_from_checkpoint Model_Path \
-
-# save_only_model is true saves only the weights, but we cannot resume
-
 #with --gradient_accumulation_steps 4,  model sees 4× as many samples per weight update compared to gradient_accumulation_steps=1(effective batch),so we still get the effect of an 4-sample batch without needing the memory for all 4 at once.
 
-#per_device_train_batch_size 设计成1， 不然可能会有问题，因为一个video进modeling就要重复G 遍
+#per_device_train_batch_size should be set to 1
 
 
 
