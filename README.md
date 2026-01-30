@@ -33,7 +33,7 @@ bash setup.sh
 ```
 
 This will install:
-- The Video-R1 package from `src/r1-v`
+- The MARC package from `src/marc`
 - Core dependencies (transformers, wandb, tensorboard, etc.)
 - Flash Attention 2
 - vLLM for efficient inference
@@ -134,7 +134,7 @@ python inference_script/eval_bench.py \
     --file_name experiment_name
 ```
 
-Results will be saved to `src/r1-v/eval_results/`.
+Results will be saved to `src/marc/eval_results/`.
 
 ### Visual Memory Retriever (VMR)
 
@@ -166,7 +166,7 @@ MARC/
 │   ├── eval_bench.py               # Benchmark evaluation
 │   └── eval_bench_VMR.py           # Evaluation with VMR
 ├── src/                            # Utilities and dependencies
-│   ├── r1-v/                       # Video-R1 base package
+│   ├── marc/                       # MARC base package
 │   ├── qwen-vl-utils/              # Qwen VL utilities
 │   └── utlis/                      # Additional utilities
 ├── VMR/                            # Visual Memory Retriever module

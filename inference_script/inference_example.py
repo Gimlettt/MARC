@@ -16,7 +16,7 @@ COMPRESSION = True
 model_path = "Qwen/Qwen2.5-VL-3B-Instruct"
 
 # Set video path and question
-video_path = "src/r1-v/Evaluation/VideoMME/-c8eATXUui8/-c8eATXUui8.mp4"
+video_path = "src/marc/Evaluation/VideoMME/-c8eATXUui8/-c8eATXUui8.mp4"
 question = "Assume that 2.24 liters of gas fully participates in the reaction shown in the video under the standard temperature and pressure condition, how many grams of precipitate are produced approximately?"
 options = [
             "A. 10.0",

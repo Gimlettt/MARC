@@ -126,7 +126,7 @@ def prepare_dataset(example: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
             "content": [
                 {
                     "type": example['data_type'],
-                    example['data_type']: os.getcwd() + "/src/r1-v/Video-R1-data" + example['path'][1:]
+                    example['data_type']: os.getcwd() + "/src/marc/Video-R1-data" + example['path'][1:]
                     # "max_pixels": 360*420,
                     # "fps": 1.0
                 },

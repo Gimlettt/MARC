@@ -1,6 +1,6 @@
 
 model_paths=(
-    "src/r1-v/traininglog/Qwen2.5-VL-3B-GRPO-ratio8"
+    "src/marc/traininglog/Qwen2.5-VL-3B-GRPO-ratio8"
 )
 
 file_names=(

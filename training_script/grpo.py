@@ -266,7 +266,7 @@ def main(script_args, training_args, model_args):
                     "content": [
                         {
                             "type": example['data_type'],
-                            # example['data_type']: os.getcwd() + "/Video-R1-data" + example['path'][1:]
+                            # example['data_type']: os.getcwd() + "/src/marc/Video-R1-data" + example['path'][1:]
                         },
                         {
                             "type": "text",

@@ -7,7 +7,7 @@ from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
 from rouge_score import rouge_scorer
 import torch
 
-from transformers import Qwen2_5_VLForConditionalGeneration, AutoTokenizer, AutoProcessor # 安装后进入到源码transformer里改
+from transformers import Qwen2_5_VLForConditionalGeneration, AutoTokenizer, AutoProcessor # Modified transformers source required
 import re
 from vllm import LLM, SamplingParams
 from qwen_vl_utils import process_vision_info
@@ -52,8 +52,8 @@ RECONSTR_SH   = "VMR/reconstruct_video.py"
 #for dataset_name in ['mvbench','tempcompass','videomme','videommmu','vsibench','mmvu']:
 for dataset_name in ['mvbench']:
 
-    OUTPUT_PATH = f"./src/r1-v/eval_results/eval_{dataset_name}_{file_name}_greedy_output.json"
-    PROMPT_PATH = f"./src/r1-v/Evaluation/eval_{dataset_name}.json"
+    OUTPUT_PATH = f"./src/marc/eval_results/eval_{dataset_name}_{file_name}_greedy_output.json"
+    PROMPT_PATH = f"./src/marc/Evaluation/eval_{dataset_name}.json"
     
     if PROMPT_PATH.endswith('.jsonl'):
         with open(PROMPT_PATH, "r", encoding="utf-8") as f:
@@ -88,7 +88,7 @@ for dataset_name in ['mvbench']:
         # compute work_dir alongside the original video
         orig = os.path.join(
             os.getcwd(),
-            "src", "r1-v",                   
+            "src", "marc",
             sample["path"].lstrip("./")
         )
         #print(f"orig: {orig}")

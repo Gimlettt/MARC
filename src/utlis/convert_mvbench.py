@@ -45,5 +45,5 @@ def batch_convert(base_dir):
                     convert_to_mp4(in_f, out_f)
 
 if __name__ == "__main__":
-    MVBENCH_DIR = "src/r1-v/Evaluation/MVBench"
+    MVBENCH_DIR = "src/marc/Evaluation/MVBench"
     batch_convert(MVBENCH_DIR)

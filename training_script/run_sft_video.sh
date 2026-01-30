@@ -1,7 +1,7 @@
 
 
 export DEBUG_MODE="true" # Enable Debug if you want to see the rollout of model during RL
-export LOG_PATH="src/r1-v/debuglog/debug_log_SFT.txt"
+export LOG_PATH="src/marc/debuglog/debug_log_SFT.txt"
 
 # 1 set log path
 # 2 set output dir
@@ -17,10 +17,10 @@ CUDA_VISIBLE_DEVICES=5,6 torchrun --nproc_per_node="2" \
     --master_addr="127.0.0.1" \
     --master_port="12349" \
     sft_video.py \
-    --output_dir "src/r1-v/traininglog/Qwen2.5-VL-3B-cot-sft" \
+    --output_dir "src/marc/traininglog/Qwen2.5-VL-3B-cot-sft" \
     --model_name_or_path "Qwen/Qwen2.5-VL-3B-Instruct" \
-    --dataset_name "src/r1-v/Video-R1-data/Video-R1-SFT-10k.json" \
-    --deepspeed "src/r1-v/local_scripts/zero2.json" \
+    --dataset_name "src/marc/Video-R1-data/Video-R1-SFT-10k.json" \
+    --deepspeed "src/marc/local_scripts/zero2.json" \
     --per_device_train_batch_size 1 \
     --gradient_accumulation_steps 2 \
     --learning_rate 1e-6 \

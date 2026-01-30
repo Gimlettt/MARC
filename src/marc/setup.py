@@ -106,9 +106,9 @@ install_requires = [
 ]
 
 setup(
-    name="r1-v",
+    name="marc",
     version="0.1.0",  # expected format is one of x.y.z.dev0, or x.y.z.rc1 or x.y.z (no to dashes, yes to dots)
-    author="The r1-v team and the Hugging Face team (past and future)",
+    author="The MARC team",
     description="R1-V",
     license="Apache",
     url="https://github.com/Deep-Agent/R1-V",

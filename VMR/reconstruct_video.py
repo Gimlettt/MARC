@@ -2,7 +2,7 @@
 """
 
 for this version, we want to achieve the effect that 
-based on at most 64 clips, we reconstruct using at lease top3 and also clips with similarity score 
+based on at most 64 clips, we reconstruct using top3 clips
 
 
 Usage:

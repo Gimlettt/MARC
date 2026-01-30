@@ -43,8 +43,8 @@ processor.tokenizer = tokenizer
 #for dataset_name in ['mvbench','tempcompass','videomme','videommmu','vsibench','mmvu']:
 for dataset_name in ['videomme']:
 
-    OUTPUT_PATH = f"./src/r1-v/eval_results/eval_{dataset_name}_{file_name}_greedy_output.json"
-    PROMPT_PATH = f"./src/r1-v/Evaluation/eval_{dataset_name}.json"
+    OUTPUT_PATH = f"./src/marc/eval_results/eval_{dataset_name}_{file_name}_greedy_output.json"
+    PROMPT_PATH = f"./src/marc/Evaluation/eval_{dataset_name}.json"
     
     if PROMPT_PATH.endswith('.jsonl'):
         with open(PROMPT_PATH, "r", encoding="utf-8") as f:
@@ -87,7 +87,7 @@ for dataset_name in ['videomme']:
             "content": [
                 {
                     "type": x['data_type'],
-                    x['data_type']: os.getcwd() + "/src/r1-v" + x['path'][1:]# format is     video: video_path
+                    x['data_type']: os.getcwd() + "/src/marc" + x['path'][1:]
                 },
                 {
                     "type": "text",

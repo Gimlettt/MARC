@@ -1,6 +1,6 @@
 set -x
 export DEBUG_MODE="true" # Enable Debug if you want to see the rollout of model during RL
-export LOG_PATH="./src/r1-v/debuglog/debug_log_GRPO.txt"
+export LOG_PATH="./src/marc/debuglog/debug_log_GRPO.txt"
 
 #with --gradient_accumulation_steps 4,  model sees 4× as many samples per weight update compared to gradient_accumulation_steps=1(effective batch),so we still get the effect of an 4-sample batch without needing the memory for all 4 at once.
 
@@ -14,10 +14,10 @@ CUDA_VISIBLE_DEVICES=1,2,3,4 torchrun --nproc_per_node="4" \
     --master_addr="127.0.0.1" \
     --master_port="12365" \
     grpo.py \
-    --output_dir "./src/r1-v/traininglog/Qwen2.5-VL-3B-GRPO-test" \
+    --output_dir "./src/marc/traininglog/Qwen2.5-VL-3B-GRPO-test" \
     --model_name_or_path 'Qwen/Qwen2.5-VL-3B-Instruct' \
-    --dataset_name "./src/r1-v/Video-R1-data/Video-R1-RL-5k.json" \
-    --deepspeed ./src/r1-v/local_scripts/zero3.json \
+    --dataset_name "./src/marc/Video-R1-data/Video-R1-RL-5k.json" \
+    --deepspeed ./src/marc/local_scripts/zero3.json \
     --max_prompt_length 16384 \
     --max_completion_length 768 \
     --per_device_train_batch_size 1 \
