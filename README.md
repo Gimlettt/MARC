@@ -1,6 +1,6 @@
 # MARC: Memory-Augmented RL Token Compression for Efficient Video Understanding
 
-[![Paper](https://img.shields.io/badge/Paper-ICLR%202026-blue)](https://openreview.net/forum?id=MARC)
+[![Paper](https://img.shields.io/badge/Paper-ICLR%202026-blue)](https://arxiv.org/pdf/2510.07915)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
 Official implementation of **MARC** (Memory-Augmented RL Token Compression), accepted at ICLR 2026.
