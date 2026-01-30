@@ -12,6 +12,16 @@ MARC is a novel framework for efficient video understanding that combines:
 - **Visual Memory Retriever (VMR)**: Segments videos into event-level fragments and retrieves query-relevant clips
 - **Compression Group Relative Policy Optimization (C-GRPO)**: An RL-based distillation strategy that compresses video tokens while preserving reasoning ability
 
+# ✅ To-Do List
+
+## 🧭 Project 
+- [ ] Training code release
+- [ ] Inference code release
+- [ ] Model release
+- [ ] VMR code release
+
+
+
 ### Key Results
 
 - **95% reduction** in visual tokens (64 frames → 1 frame equivalent)
