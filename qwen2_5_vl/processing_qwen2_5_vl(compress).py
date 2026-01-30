@@ -109,19 +109,19 @@ class Qwen2_5_VLProcessor(ProcessorMixin):
         
         if videos is not None: #videos[0](the first video, there could be a list of videos) is [(T,3,H,W),(),()], T is number of frames, 3 is RGB, H is height, W is width]
             
-            # This step turns a video of (T, 3, H, W).let t= T/2(两个frames视为一个patch), h = H/14, w = W/14
-            # then (t,  h,  w,  2, 3, 14, 14),then  (total_patches=t*h*w, 3, 2, 14, 14) then (total_patches, 1176) 1176是拉直的一个patch
+            # This step turns a video of (T, 3, H, W). Let t = T/2 (two frames per temporal patch), h = H/14, w = W/14
+            # then (t, h, w, 2, 3, 14, 14), then (total_patches=t*h*w, 3, 2, 14, 14) then (total_patches, 1176) where 1176 is the flattened patch dimension
             videos_inputs = self.image_processor(images=None, videos=videos, **output_kwargs["images_kwargs"])
-            #here take down t,h,w for each videos so we could restore the video from patches    
+            # Store t, h, w for each video to restore from patches
             video_grid_thw = videos_inputs["video_grid_thw"]
-            #fps for each video
-            fps = output_kwargs["videos_kwargs"].pop("fps", 2.0)# if there isn't use 2, but ours is 1
+            # Get FPS for each video
+            fps = output_kwargs["videos_kwargs"].pop("fps", 2.0)  # Default 2.0 FPS if not specified
             if isinstance(fps, (int, float)):
-                second_per_grid_ts = [self.image_processor.temporal_patch_size / fps] * len(video_grid_thw)# this is just repeating 2/1 for num of videos times, compression won't affect this
-            # we execute here, temporal_batch =2, so each patch is 2 frames. Each video turns in to a 3D grid of shage(t,h,w), each with a vector of 1176. This grid is also number of patches
-            # we also want to know second per grid(per a vector of grid), temporal_patch_size(2) / fps, for positional encoding
+                second_per_grid_ts = [self.image_processor.temporal_patch_size / fps] * len(video_grid_thw)  # Compute seconds per temporal grid
+            # With temporal_patch_size=2, each patch is 2 frames. Each video becomes a 3D grid of shape (t, h, w),
+            # where each element is a vector of 1176 dimensions. Compute seconds per grid for positional encoding.
             elif hasattr(fps, "__len__") and len(fps) == len(video_grid_thw):
-                second_per_grid_ts = [self.image_processor.temporal_patch_size / tmp for tmp in fps]# for each video, we calculate the
+                second_per_grid_ts = [self.image_processor.temporal_patch_size / tmp for tmp in fps]  # Calculate seconds per grid for each video
             else:
                 raise ValueError(
                     f"The length of fps ({len(fps) if hasattr(fps, '__len__') else fps}) must be equal to the length of video_grid_thw ({len(video_grid_thw)}) or fps should be a single number."

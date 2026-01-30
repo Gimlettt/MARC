@@ -6,7 +6,7 @@ from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
 from rouge_score import rouge_scorer
 import torch
 
-from transformers import Qwen2_5_VLForConditionalGeneration, AutoTokenizer, AutoProcessor # 安装后进入到源码transformer里改
+from transformers import Qwen2_5_VLForConditionalGeneration, AutoTokenizer, AutoProcessor  # Modified transformers source required
 import re
 from vllm import LLM, SamplingParams
 from qwen_vl_utils import process_vision_info

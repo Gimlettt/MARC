@@ -2,7 +2,7 @@ import os
 import torch
 from vllm import LLM, SamplingParams
 from qwen_vl_utils import process_vision_info
-from transformers import Qwen2_5_VLForConditionalGeneration, AutoTokenizer, AutoProcessor # 安装后进入到源码transformer里改
+from transformers import Qwen2_5_VLForConditionalGeneration, AutoTokenizer, AutoProcessor  # Modified transformers source required
 import re
 import time
 
@@ -74,8 +74,7 @@ messages = [
     }
 ]
 
-prompt = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)# turn the above message to the format of ChatML, which is 
-#recognizable for later tokenization, with symbol for inserting images and videos
+prompt = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)  # Format messages to ChatML format with placeholders for images/videos
 t_total_start = time.perf_counter()
 # Process video input to tensor
 image_inputs, video_inputs, video_kwargs = process_vision_info(messages, return_video_kwargs=True)
