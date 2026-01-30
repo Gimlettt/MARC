@@ -14,9 +14,9 @@ MARC is a novel framework for efficient video understanding that combines:
 
 ## ✅ To-Do List
 
-- [ ] Training code release
-- [ ] Inference code release
-- [ ] Model release
+- [✅] Training code release
+- [✅] Inference code release
+- [✅] Model release
 - [ ] VMR code release
 
 
