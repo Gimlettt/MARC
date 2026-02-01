@@ -448,8 +448,6 @@ class Qwen2VLGRPOTrainer(Trainer):
         #Convert Python-native values (e.g., lists or NumPy arrays) into PyTorch tensors, then move to GPU
         prompt_inputs = super()._prepare_inputs(prompt_inputs)
 
-
-        # fix prompt_inputs["input_ids"] length issue, Zhuorui did it in processing_qwen, here do it outside
         if self.max_prompt_length is not None:
             prompt_inputs["input_ids"] = prompt_inputs["input_ids"][:, -self.max_prompt_length :]
             prompt_inputs["attention_mask"] = prompt_inputs["attention_mask"][:, -self.max_prompt_length :]
@@ -487,13 +485,13 @@ class Qwen2VLGRPOTrainer(Trainer):
         print("generating without compression")
         # Generate completions
         with unwrap_model_for_generation(model, self.accelerator) as unwrapped_model:
-            # here call modeling_qwen.py
+            # here is the rollout for reference model
             prompt_completion_ids = unwrapped_model.generate(compress = False, **prompt_inputs, generation_config=self.generation_config)
             prompt_length = prompt_ids.size(1)
             prompt_ids = prompt_completion_ids[:, :prompt_length]
             completion_ids = prompt_completion_ids[:, prompt_length:]# this is output from model
             prompt_mask = prompt_mask.repeat_interleave(self.num_generations, dim=0)
-
+###Generate with compression
             if compression_ratio > 0:
                 
                 if video_inputs:
@@ -546,9 +544,9 @@ class Qwen2VLGRPOTrainer(Trainer):
             if 'second_per_grid_ts' in prompt_inputs:
                 del prompt_inputs["second_per_grid_ts"]
 
+# note that the compression rollout will only produce heuristic on reward(affect on reward function), KL bit is still like original GRPO.
         
-        
-        # get the token logits
+        # get the token logits from the current model(non compression input)
         try:
             per_token_logps = self._get_per_token_logps(model, prompt_completion_ids, **prompt_inputs)
             per_token_logps = per_token_logps[:, prompt_length - 1 :]
@@ -573,16 +571,13 @@ class Qwen2VLGRPOTrainer(Trainer):
                     ref_per_token_logps = self._get_per_token_logps(model, prompt_completion_ids)
                 ref_per_token_logps = ref_per_token_logps[:, prompt_length - 1 :]
 
-        # Compute the KL divergence between the model and the reference model
+        # Compute the KL divergence between the current model and the reference model
         
         x_clamped = torch.clamp(ref_per_token_logps - per_token_logps, min=-10, max=10)  # 限制 x 的范围
         per_token_kl = torch.exp(x_clamped) - x_clamped - 1
         
-        
         #get rewards for compression branch
         if compression_ratio > 0 and video_inputs:
-            # write_txt(flag_path, 1)
-            #No changes needed to optimize on batch_decode(...) because of compression or how you fetch logits just because you turned on compression—as long as your sequence bookkeeping stays consistent. Compression happens inside the vision path; decoding/logits are purely over text token IDs.
             
             compression_completions = self.processing_class.batch_decode(compression_completion_ids, skip_special_tokens=True)
             if is_conversational(inputs[0]):
@@ -603,12 +598,10 @@ class Qwen2VLGRPOTrainer(Trainer):
                 compression_output_reward_func = reward_func(prompts=compression_prompts, completions=compression_completions, **compression_reward_kwargs)
                 compression_rewards_per_func[:, i] = torch.tensor(compression_output_reward_func, dtype=torch.float32, device=device)
         
-        # write_txt(flag_path, 0)
-        
 
 
 
-        # Decode the generated completions, 因为reward 需要文本，所以decode
+        # Decode the generated completions from ref model
         completions = self.processing_class.batch_decode(completion_ids, skip_special_tokens=True)
         if is_conversational(inputs[0]):
             completions = [[{"role": "assistant", "content": completion}] for completion in completions]
@@ -639,7 +632,7 @@ class Qwen2VLGRPOTrainer(Trainer):
             if compressed_acc_mean >= 0.8 * acc_mean:
                 mask = Non_compressed_rewards_per_func[:, 0] > 0.1#确保我们只bonus给那些至少有一点点正确的completion
                 Non_compressed_rewards_per_func[mask, 0] = Non_compressed_rewards_per_func[mask, 0] + 0.3# bonus
-                Non_compressed_rewards = torch.tensor([1.0]).to('cuda')#is a scalar diagnostic flag (1.0 if bonus given, else 0.0).
+                Non_compressed_rewards = torch.tensor([1.0]).to('cuda')#is a scalar diagnostic flag (1.0 if bonus given, else 0.0).This is not the real reward used, but for logging how often this bonus is triggered
             else:
                 Non_compressed_rewards = torch.tensor([0.0]).to('cuda')
         else:
