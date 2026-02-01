@@ -52,18 +52,14 @@ pip install deepspeed
 
 ### Replace Transformers Source Files
 
-After installing transformers, replace two files in your transformers installation with the modified versions that enable compression:
+After installing transformers, you need to replace two files in your transformers installation with the modified versions that enable compression:
 
+1. Replace `<TRANSFORMERS_PATH>/models/qwen2_5_vl/modeling_qwen2_5_vl.py` with `qwen2_5_vl/modeling_qwen2_5_vl(compress).py`
+2. Replace `<TRANSFORMERS_PATH>/models/qwen2_5_vl/processing_qwen2_5_vl.py` with `qwen2_5_vl/processing_qwen2_5_vl(compress).py`
+
+You can find your transformers installation path by running:
 ```bash
-# Find your transformers installation directory
 python -c "import transformers; import os; print(os.path.dirname(transformers.__file__))"
-
-# The output will be something like: /path/to/site-packages/transformers
-# Replace the following two files:
-# <TRANSFORMERS_PATH>/models/qwen2_5_vl/modeling_qwen2_5_vl.py
-#   with qwen2_5_vl/modeling_qwen2_5_vl(compress).py
-# <TRANSFORMERS_PATH>/models/qwen2_5_vl/processing_qwen2_5_vl.py
-#   with qwen2_5_vl/processing_qwen2_5_vl(compress).py
 ```
 
 ## 🔮 Inference
@@ -134,11 +130,11 @@ We use a subset of the Video-R1-260K dataset:
 If you find MARC useful for your research, please cite:
 
 ```bibtex
-@inproceedings{marc2026,
+@article{wu2025marc,
   title={MARC: Memory-Augmented RL Token Compression for Efficient Video Understanding},
-  author={Anonymous},
-  booktitle={International Conference on Learning Representations (ICLR)},
-  year={2026}
+  author={Wu, Peiran and Yu, Zhuorui and Liu, Yunze and Wu, Chi-Hao and Zhou, Enmin and Shen, Junxiao},
+  journal={arXiv preprint arXiv:2510.07915},
+  year={2025}
 }
 ```
 
