@@ -31,7 +31,7 @@ MARC is a novel framework for efficient video understanding that combines:
 ## 📐 Setup
 
 ```bash
-git clone https://github.com/your-repo/MARC
+git clone https://github.com/Gimlettt/MARC
 cd MARC
 
 # Create and activate conda environment
