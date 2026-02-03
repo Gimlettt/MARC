@@ -2,6 +2,7 @@
 
 [![Paper](https://img.shields.io/badge/Paper-ICLR%202026-blue)](https://arxiv.org/pdf/2510.07915)
 [![Paper](https://img.shields.io/badge/HF_Model-orange)](https://huggingface.co/collections/Memories-ai/marc)
+[![Web](https://img.shields.io/badge/🌎_Website-MARC-blue.svg)](https://yunzeliu.github.io/MARC/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
 Official implementation of **MARC** (Memory-Augmented RL Token Compression), accepted at ICLR 2026.
