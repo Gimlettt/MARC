@@ -9,7 +9,7 @@ import argparse
 # On Windows (PowerShell): $env:GOOGLE_API_KEY="YOUR_GEMINI_API_KEY"
 
 # If you choose to hardcode it for testing (NOT RECOMMENDED for production):
-API_KEY = "AIzaSyAja0qJxabKObmpCdzrTQfb4Sk_D70rJZ0" # Replace with your actual Gemini API Key
+API_KEY = "" # Replace with your actual Gemini API Key
 
 genai.configure(api_key=API_KEY)
 
